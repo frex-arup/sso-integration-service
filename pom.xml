@@ -9,10 +9,10 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.elvi</groupId>
-	<artifactId>realme-sso-poc</artifactId>
+	<artifactId>sso-integration-service</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name>realme-sso-poc</name>
-	<description>Auth Server with Realme SSO</description>
+	<description>SSO Integration Service</description>
 	<url/>
 	<licenses>
 		<license/>

@@ -51,22 +51,11 @@ public class SecurityConfig {
     @Bean
     public OAuth2AuthorizationRequestResolver authorizationRequestResolver(
             ClientRegistrationRepository clientRegistrationRepository) {
-        
-        DefaultOAuth2AuthorizationRequestResolver resolver =
-                new DefaultOAuth2AuthorizationRequestResolver(
-                        clientRegistrationRepository, "/oauth2/authorization");
-        
-        resolver.setAuthorizationRequestCustomizer(customizer -> 
-            customizer.additionalParameters(params -> {
-                params.put("acr_values", "urn:RealMe:OIDC:LowStrength");
-            })
-        );
-        
-        return resolver;
+        return new CustomAuthorizationRequestResolver(clientRegistrationRepository);
     }
 
     @Bean
     public OAuth2AccessTokenResponseClient<OAuth2AuthorizationCodeGrantRequest> accessTokenResponseClient() {
-        return new RealMeTokenResponseClient();
+        return new MultiProviderTokenResponseClient();
     }
 }
