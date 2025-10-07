@@ -73,6 +73,17 @@
             color: #6c757d;
             font-size: 14px;
         }
+        .google-btn {
+            background-color: #ffffff;
+            border-color: #dadce0;
+            color: #3c4043;
+        }
+        .google-btn:hover {
+            background-color: #f7f8f8;
+            border-color: #dadce0;
+            color: #3c4043;
+            text-decoration: none;
+        }
     </style>
 </head>
 <body>
@@ -111,6 +122,19 @@
                             <path d="M12 12h10v10H12z" fill="#7fba00"/>
                         </svg>
                         Login with Microsoft
+                    </div>
+                </a>
+
+                <!-- Google Login -->
+                <a href="/oauth2/authorization/google" class="provider-btn google-btn">
+                    <div class="d-flex align-items-center justify-content-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 533.5 544.3" width="20" height="20" style="margin-right: 10px;">
+                            <path fill="#4285F4" d="M533.5 278.4c0-18.4-1.6-36.2-4.6-53.4H272v101h147.1c-6.3 34.1-25 63-53.4 82.4v68h86.3c50.5-46.5 81.5-115.1 81.5-198z"/>
+                            <path fill="#34A853" d="M272 544.3c72.9 0 134-24.1 178.6-65.4l-86.3-68c-24 16.1-54.7 25.6-92.3 25.6-71 0-131.2-47.9-152.7-112.1h-89.4v70.4C75.1 487.6 167.4 544.3 272 544.3z"/>
+                            <path fill="#FBBC05" d="M119.3 324.4c-10.5-31.5-10.5-65.4 0-96.9v-70.4H29.9c-40 79.9-40 173.9 0 253.8l89.4-70.4z"/>
+                            <path fill="#EA4335" d="M272 107.7c39.6-.6 77.2 14 105.8 41l79.2-79.2C405.9 24.3 342.8-.1 272 0 167.4 0 75.1 56.7 29.9 147.1l89.4 70.4C140.8 155.3 201 107.4 272 107.7z"/>
+                        </svg>
+                        Login with Google
                     </div>
                 </a>
             </div>

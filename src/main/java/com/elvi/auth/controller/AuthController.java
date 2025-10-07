@@ -56,6 +56,8 @@ public class AuthController {
                 return "RealMe";
             } else if (issuer.contains("microsoftonline.com") || issuer.contains("ciamlogin.com")) {
                 return "Microsoft";
+            } else if (issuer.contains("accounts.google.com") || issuer.contains("googleapis.com")) {
+                return "Google";
             }
         }
         
@@ -64,6 +66,8 @@ public class AuthController {
             return "RealMe"; // RealMe typically includes ACR claim
         } else if (principal.getAttributes().containsKey("tid")) {
             return "Microsoft"; // Microsoft includes tenant ID
+        } else if (principal.getAttributes().containsKey("email_verified") || principal.getAttributes().containsKey("hd")) {
+            return "Google"; // Common Google OIDC claims
         }
         
         return "Unknown";

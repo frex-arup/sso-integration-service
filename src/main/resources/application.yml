@@ -21,6 +21,14 @@ spring:
             authorization-grant-type: authorization_code
             redirect-uri: "http://localhost:8080/login/oauth2/code/{registrationId}"
             client-name: Microsoft Entra External ID
+          google:
+            client-id: 1019361814592-3cn538j8mql1veujnhhv1q6730nituj8.apps.googleusercontent.com
+            client-secret: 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
+            client-authentication-method: client_secret_post
+            scope: openid,profile,email
+            authorization-grant-type: authorization_code
+            redirect-uri: "http://localhost:8080/login/oauth2/code/{registrationId}"
+            client-name: Google
         provider:
           realme:
             authorization-uri: https://login.mts.realme.govt.nz/4af8e0e0-497b-4f52-805c-00fa09b50c16/b2c_1a_dia_realme_mtsoidc_service/oauth2/v2.0/authorize
@@ -31,6 +39,11 @@ spring:
             authorization-uri: https://login.microsoftonline.com/organizations/oauth2/v2.0/authorize
             token-uri: https://login.microsoftonline.com/organizations/oauth2/v2.0/token
             jwk-set-uri: https://login.microsoftonline.com/organizations/discovery/v2.0/keys
+            user-name-attribute: sub
+          google:
+            authorization-uri: https://accounts.google.com/o/oauth2/v2/auth
+            token-uri: https://oauth2.googleapis.com/token
+            jwk-set-uri: https://www.googleapis.com/oauth2/v3/certs
             user-name-attribute: sub
 server:
   port: 8080

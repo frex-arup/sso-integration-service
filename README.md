@@ -3,6 +3,7 @@
 A Spring Boot application demonstrating Single Sign-On (SSO) integration with multiple OAuth2 providers:
 - **RealMe** (New Zealand government identity service)
 - **Microsoft Entra ID** (for multi-tenant organizational accounts)
+- **Google** (Google OAuth2/OpenID Connect)
 
 ## Features
 
@@ -103,6 +104,33 @@ spring:
             jwk-set-uri: https://login.microsoftonline.com/organizations/discovery/v2.0/keys
 ```
 
+### Google OAuth2 Configuration
+
+To set up Google OAuth2:
+
+1. **Create Google OAuth2 Client**:
+   - Go to [Google Cloud Console](https://console.cloud.google.com/)
+   - Navigate to **APIs & Services** → **Credentials**
+   - Click **Create Credentials** → **OAuth client ID**
+   - Select **Web application** as application type
+   - Add authorized redirect URI: `http://localhost:8080/login/oauth2/code/google`
+   - Copy the generated Client ID and Client Secret
+
+2. **Update configuration** in `application.yml`:
+
+```yaml
+spring:
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: YOUR_GOOGLE_CLIENT_ID
+            client-secret: YOUR_GOOGLE_CLIENT_SECRET
+```
+
+**Note**: The Google provider configuration uses standard endpoints and is pre-configured in the application.
+
 ## Architecture
 
 ### Multi-Provider Token Handling
@@ -111,23 +139,24 @@ The application uses a `MultiProviderTokenResponseClient` that handles different
 
 - **RealMe**: Uses `id_token` as the access token
 - **Microsoft**: Uses standard `access_token`
+- **Google**: Uses standard `access_token`
 
 ### Provider Detection
 
 The `AuthController` automatically detects the authentication provider based on:
 1. Token issuer (`iss` claim)
-2. Provider-specific attributes (e.g., `acr` for RealMe, `tid` for Microsoft)
+2. Provider-specific attributes (e.g., `acr` for RealMe, `tid` for Microsoft, `email_verified` for Google)
 
 ### User Attribute Mapping
 
 Different providers return user information in different formats. The application normalizes these attributes:
 
-| Attribute | RealMe | Microsoft | Fallback |
-|-----------|---------|-----------|----------|
-| Name | `name` | `name`, `preferred_username` | `given_name + family_name` |
-| Email | `email` | `email`, `preferred_username` | - |
-| Given Name | `given_name` | `given_name` | - |
-| Family Name | `family_name` | `family_name` | - |
+| Attribute | RealMe | Microsoft | Google | Fallback |
+|-----------|---------|-----------|---------|----------|
+| Name | `name` | `name`, `preferred_username` | `name` | `given_name + family_name` |
+| Email | `email` | `email`, `preferred_username` | `email` | - |
+| Given Name | `given_name` | `given_name` | `given_name` | - |
+| Family Name | `family_name` | `family_name` | `family_name` | - |
 
 ## Security Features
 
@@ -187,6 +216,8 @@ export REALME_CLIENT_ID=your_realme_client_id
 export REALME_CLIENT_SECRET=your_realme_client_secret
 export MICROSOFT_CLIENT_ID=your_microsoft_client_id
 export MICROSOFT_CLIENT_SECRET=your_microsoft_client_secret
+export GOOGLE_CLIENT_ID=your_google_client_id
+export GOOGLE_CLIENT_SECRET=your_google_client_secret
 ```
 
 ### Production Considerations
@@ -228,9 +259,16 @@ This project is for demonstration purposes. Please ensure compliance with your o
 For issues related to:
 - **RealMe**: Contact RealMe support or refer to their documentation
 - **Microsoft Entra ID**: Refer to [Microsoft documentation](https://docs.microsoft.com/en-us/azure/active-directory-b2c/)
+- **Google OAuth2**: Refer to [Google Identity documentation](https://developers.google.com/identity/protocols/oauth2)
 - **Application Issues**: Check the troubleshooting section above
 
 ## Changelog
+
+### v1.1.0
+- Added Google OAuth2/OpenID Connect support
+- Enhanced provider detection for Google
+- Updated UI with Google sign-in button
+- Extended user attribute mapping for Google
 
 ### v1.0.0
 - Initial implementation with RealMe SSO
